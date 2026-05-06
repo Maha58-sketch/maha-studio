@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maha Saeed | Creative Developer Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neonBlue: '#00f2ff',
+                        neonPurple: '#bc13fe',
+                        neonPink: '#ff00bd',
+                        darkBg: '#050505',
+                        cardBg: '#0f172a',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { 'box-shadow': '0 0 5px #00f2ff, 0 0 10px #00f2ff' },
+                            '100%': { 'box-shadow': '0 0 20px #bc13fe, 0 0 30px #bc13fe' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050505;
+            color: #e2e8f0;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-neon-gradient {
+            background: linear-gradient(to right, #00f2ff, #bc13fe, #ff00bd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cyber-border {
+            position: relative;
+        }
+
+        .cyber-border::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00f2ff, #bc13fe);
+            transition: width 0.4s ease;
+        }
+
+        .cyber-border:hover::after {
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(#00f2ff, #bc13fe); 
+            border-radius: 10px;
+        }
+
+        /* Mobile Menu Overlay */
+        #mobile-menu {
+            transition: transform 0.4s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neonBlue/10 rounded-full filter blur-[120px] animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neonPurple/10 rounded-full filter blur-[120px] animate-float"></div>
+        <div class="grid grid-cols-6 h-full w-full opacity-10">
+            <div class="border-r border-slate-800"></div>
+            <div class="border-r border-slate-800"></div>
+            <div class="border-r border-slate-800"></div>
+            <div class="border-r border-slate-800"></div>
+            <div class="border-r border-slate-800"></div>
+            <div class="border-r border-slate-800"></div>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-[100] top-0 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-extrabold tracking-tighter text-neon-gradient">
+                        MAHA.S
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#home" class="text-sm font-semibold hover:text-neonBlue transition-colors cyber-border py-1">Home</a>
+                    <a href="#about" class="text-sm font-semibold hover:text-neonBlue transition-colors cyber-border py-1">About</a>
+                    <a href="#services" class="text-sm font-semibold hover:text-neonBlue transition-colors cyber-border py-1">Services</a>
+                    <a href="#projects" class="text-sm font-semibold hover:text-neonBlue transition-colors cyber-border py-1">Projects</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-white text-darkBg rounded-full font-bold hover:bg-neonBlue hover:text-white transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(0,242,255,0.3)]">
+                        Get in Touch
+                    </a>
+                </div>
+
+                <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+                    <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[110] glass flex flex-col items-center justify-center space-y-8 md:hidden">
+        <button id="menu-close" class="absolute top-8 right-8 text-3xl">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="#home" class="text-2xl font-bold hover:text-neonBlue">Home</a>
+        <a href="#about" class="text-2xl font-bold hover:text-neonBlue">About</a>
+        <a href="#services" class="text-2xl font-bold hover:text-neonBlue">Services</a>
+        <a href="#projects" class="text-2xl font-bold hover:text-neonBlue">Projects</a>
+        <a href="#contact" class="text-2xl font-bold hover:text-neonBlue">Contact</a>
+    </div>
+
+    <header id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="order-2 lg:order-1 reveal-element">
+                <span class="inline-block px-4 py-1.5 rounded-full glass border-neonBlue/30 text-neonBlue text-xs font-bold tracking-widest uppercase mb-6">
+                    Available for Freelance
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                    Creative<span class="text-neon-gradient"> Code</span><br>
+                  Studio
+                </h1>
+                <p class="text-lg text-slate-400 mb-10 max-w-lg leading-relaxed">
+                    Hi, I'm <span class="text-white font-bold">Maha Saeed</span>. Passionate Web Developer with a focus on creating visually appealing and highly functional websites. I turn ideas into digital experiences using clean code and creative design.
+                </p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="https://ibb.co/jdGXyW4" class="group px-8 py-4 bg-neonPurple rounded-xl text-white font-bold flex items-center gap-3 hover:bg-neonPurple/80 transition-all">
+                        DOWNLOAD CV
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                    <div class="flex items-center gap-6 px-4">
+                        <a href="#" class="text-2xl hover:text-neonBlue transition-transform hover:-translate-y-1"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="text-2xl hover:text-neonBlue transition-transform hover:-translate-y-1"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="text-2xl hover:text-neonBlue transition-transform hover:-translate-y-1"><i class="fa-brands fa-behance"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-1 lg:order-2 flex justify-center lg:justify-end reveal-element" style="transition-delay: 200ms;">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-[450px] lg:h-[450px]">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-neonBlue to-neonPurple rounded-full animate-spin-slow opacity-20 blur-2xl"></div>
+                    <div class="absolute -inset-4 border border-white/10 rounded-full animate-float"></div>
+                    <div class="absolute -inset-8 border border-white/5 rounded-full animate-float" style="animation-duration: 8s"></div>
+                    
+                    <div class="relative w-full h-full rounded-full overflow-hidden border-8 border-slate-900 shadow-2xl">
+                        <img src="https://i.ibb.co/Y7Kx3ZXz/your-image.jpg" alt="Maha Saeed" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="absolute top-10 -left-6 glass p-4 rounded-2xl animate-float shadow-xl">
+                        <i class="fa-brands fa-react text-neonBlue text-3xl"></i>
+                    </div>
+                    <div class="absolute bottom-10 -right-6 glass p-4 rounded-2xl animate-float shadow-xl" style="animation-delay: 2s">
+                        <i class="fa-brands fa-js-square text-yellow-400 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 glass p-10 rounded-3xl border-white/5">
+                <div class="text-center reveal-element">
+                    <h2 class="text-4xl font-black text-white mb-1">02+</h2>
+                    <p class="text-slate-500 text-sm font-bold uppercase tracking-widest">Years Experience</p>
+                </div>
+                <div class="text-center reveal-element" style="transition-delay: 100ms;">
+                    <h2 class="text-4xl font-black text-white mb-1">15+</h2>
+                    <p class="text-slate-500 text-sm font-bold uppercase tracking-widest">Projects Completed</p>
+                </div>
+                <div class="text-center reveal-element" style="transition-delay: 200ms;">
+                    <h2 class="text-4xl font-black text-white mb-1">08+</h2>
+                    <p class="text-slate-500 text-sm font-bold uppercase tracking-widest">Happy Clients</p>
+                </div>
+                <div class="text-center reveal-element" style="transition-delay: 300ms;">
+                    <h2 class="text-4xl font-black text-white mb-1">05+</h2>
+                    <p class="text-slate-500 text-sm font-bold uppercase tracking-widest">Award Nominations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal-element">
+                    <h3 class="text-neonBlue font-bold tracking-widest uppercase mb-4 text-sm">Professional Background</h3>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">Creative Mind, <br>Professional developer.</h2>
+                    <div class="space-y-6 text-slate-400 text-lg">
+                        <p>
+                           I am a dedicated Web Developer with a strong interest in designing and developing modern websites. I enjoy solving problems, learning new technologies, and creating user-friendly interfaces.
+                        </p>
+                        <p>
+                           I have experience working with front-end technologies and continuously improve my skills to stay updated with the latest trends in web development. My goal is to deliver high-quality, responsive, and efficient websites that provide the best user experience.
+                    
+                    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-center gap-4 glass p-4 rounded-xl">
+                            <div class="w-10 h-10 rounded-lg bg-neonBlue/20 flex items-center justify-center text-neonBlue">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                
+                                <h4 class="text-white font-bold text-sm">BS Textile Designing</h4>
+<p class="text-xs text-slate-500">University of Management and Technology</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 glass p-4 rounded-xl">
+                            <div class="w-10 h-10 rounded-lg bg-neonPurple/20 flex items-center justify-center text-neonPurple">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Web developer and designer</h4>
+                                <p class="text-xs text-slate-500">Self-Employed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 reveal-element" style="transition-delay: 300ms;">
+                    <div class="space-y-6">
+                        <div class="glass p-8 rounded-2xl hover:border-neonBlue/50 transition-colors group">
+                            <i class="fa-brands fa-html5 text-4xl text-orange-500 mb-4"></i>
+                            <h4 class="text-white font-bold mb-2">Structure</h4>
+                            <p class="text-sm text-slate-500">Semantic & SEO-friendly HTML5 architecture.</p>
+                        </div>
+                        <div class="glass p-8 rounded-2xl hover:border-neonPurple/50 transition-colors">
+                            <i class="fa-brands fa-css3-alt text-4xl text-blue-500 mb-4"></i>
+                            <h4 class="text-white font-bold mb-2">Design</h4>
+                            <p class="text-sm text-slate-500">Tailwind CSS & Modern SCSS styling.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6 pt-12">
+                        <div class="glass p-8 rounded-2xl hover:border-yellow-500/50 transition-colors">
+                            <i class="fa-brands fa-js text-4xl text-yellow-400 mb-4"></i>
+                            <h4 class="text-white font-bold mb-2">Logic</h4>
+                            <p class="text-sm text-slate-500">Interactive features with modern JavaScript ES6+.</p>
+                        </div>
+                        <div class="glass p-8 rounded-2xl hover:border-green-500/50 transition-colors">
+                            <i class="fa-brands fa-node-js text-4xl text-green-500 mb-4"></i>
+                            <h4 class="text-white font-bold mb-2">Backend</h4>
+                            <p class="text-sm text-slate-500">Basic API integration and Node.js workflow.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-slate-900/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal-element">
+                <h2 class="text-3xl md:text-5xl font-black text-white mb-6">What I <span class="text-neon-gradient">Deliver</span></h2>
+                <p class="text-slate-400">Turning complex problems into elegant digital solutions with a focus on speed, scalability, and style.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group p-10 glass rounded-3xl transition-all hover:-translate-y-2 hover:bg-slate-800/80 reveal-element">
+                    <div class="w-16 h-16 bg-neonBlue/10 text-neonBlue rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Web Development</h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">Custom-coded websites built from scratch to ensure maximum performance and clean SEO.</p>
+                    <ul class="text-sm space-y-3 text-slate-500">
+                        <li><i class="fa-solid fa-check text-neonBlue mr-2"></i> Single Page Applications</li>
+                        <li><i class="fa-solid fa-check text-neonBlue mr-2"></i> Custom E-commerce</li>
+                        <li><i class="fa-solid fa-check text-neonBlue mr-2"></i> API Integration</li>
+                    </ul>
+                </div>
+
+                <div class="group p-10 glass rounded-3xl transition-all hover:-translate-y-2 hover:bg-slate-800/80 reveal-element" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-neonPurple/10 text-neonPurple rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">UI/UX Design</h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">User-centric designs that prioritize accessibility and visual storytelling.</p>
+                    <ul class="text-sm space-y-3 text-slate-500">
+                        <li><i class="fa-solid fa-check text-neonPurple mr-2"></i> Interactive Prototyping</li>
+                        <li><i class="fa-solid fa-check text-neonPurple mr-2"></i> Mobile-First Design</li>
+                        <li><i class="fa-solid fa-check text-neonPurple mr-2"></i> Design Systems</li>
+                    </ul>
+                </div>
+
+                <div class="group p-10 glass rounded-3xl transition-all hover:-translate-y-2 hover:bg-slate-800/80 reveal-element" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-neonPink/10 text-neonPink rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Graphic designing</h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">Optimizing your digital ideas into reality and long-term growth.</p>
+                    <ul class="text-sm space-y-3 text-slate-500">
+                        <li><i class="fa-solid fa-check text-neonPink mr-2"></i> Innovative visual</li>
+                        <li><i class="fa-solid fa-check text-neonPink mr-2"></i> 100% quality work</li>
+                        <li><i class="fa-solid fa-check text-neonPink mr-2"></i> Content Planning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 reveal-element">
+                <div>
+                    <h3 class="text-neonPink font-bold tracking-widest uppercase mb-4 text-sm">Portfolio</h3>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-white">Recent Work.</h2>
+                </div>
+                <div class="flex gap-4">
+                    <button class="px-6 py-2 rounded-full border border-white/10 hover:bg-white hover:text-darkBg transition-all font-bold">All</button>
+                    <button class="px-6 py-2 rounded-full border border-white/10 hover:bg-white hover:text-darkBg transition-all font-bold">Web</button>
+                    <button class="px-6 py-2 rounded-full border border-white/10 hover:bg-white hover:text-darkBg transition-all font-bold">UI</button>
+                </div>
+            </div>
+            <br>
+            <br>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="group relative aspect-[16/10] overflow-hidden rounded-3xl glass border-white/10 reveal-element">
+                    <img src="https://i.ibb.co/39y73y3Z/image.jpg" 
+alt="Project" 
+class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/20 to-transparent p-10 flex flex-col justify-end">
+                        <span class="text-neonBlue font-bold text-xs uppercase mb-2 tracking-widest">Branding</span>
+                        <h4 class="text-3xl font-black text-white mb-4">Honey balm</h4>
+                        <div class="flex gap-3">
+                            <span class="px-3 py-1 bg-white/5 rounded-md text-xs backdrop-blur-md">HTML</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-md text-xs backdrop-blur-md">CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative aspect-[16/10] overflow-hidden rounded-3xl glass border-white/10 reveal-element" style="transition-delay: 200ms;">
+                    <img src="https://i.ibb.co/kVPyvB0b/your-image.jpg" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/20 to-transparent p-10 flex flex-col justify-end">
+                        <span class="text-neonPurple font-bold text-xs uppercase mb-2 tracking-widest">website</span>
+                        <h4 class="text-3xl font-black text-white mb-4">Kohinoor textile mill</h4>
+                        <div class="flex gap-3">
+                            <span class="px-3 py-1 bg-white/5 rounded-md text-xs backdrop-blur-md">UI/UX</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-md text-xs backdrop-blur-md">Figma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative aspect-[16/10] overflow-hidden rounded-3xl glass border-white/10 reveal-element">
+                    <img src="<a href="https://ibb.co/v4KmgNgn"><img src="https://i.ibb.co/zV0bj3jv/pbs.png" alt="pbs" border="0" /></a>" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/20 to-transparent p-10 flex flex-col justify-end">
+                        <span class="text-neonPink font-bold text-xs uppercase mb-2 tracking-widest">Shopify</span>
+                        <h4 class="text-3xl font-black text-white mb-4">FC collge</h4>
+                        <div class="flex gap-3">
+                            <span class="px-3 py-1 bg-white/5 rounded-md text-xs backdrop-blur-md">html</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-md text-xs backdrop-blur-md">js.node</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative aspect-[16/10] overflow-hidden rounded-3xl glass border-white/10 reveal-element" style="transition-delay: 200ms;">
+                    <img src="<a href="https://ibb.co/S71hD5kH"><img src="https://i.ibb.co/93fFmcxB/5.png" alt="5" border="0" /></a>" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/20 to-transparent p-10 flex flex-col justify-end">
+                        <span class="text-green-400 font-bold text-xs uppercase mb-2 tracking-widest">website</span>
+                        <h4 class="text-3xl font-black text-white mb-4">Warehoos</h4>
+                        <div class="flex gap-3">
+                            <span class="px-3 py-1 bg-white/5 rounded-md text-xs backdrop-blur-md">ui/ux</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-md text-xs backdrop-blur-md">Figma</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Section</title>
+
+<style>
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+  }
+
+  .skills-section{
+    padding:80px 20px;
+    max-width:1000px;
+    margin:auto;
+  }
+
+  h2{
+    text-align:justify;
+    font-size:36px;
+    margin-bottom:40px;
+  }
+
+  .container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+
+  .box{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:15px;
+  }
+
+  .box h3{
+    margin-bottom:20px;
+    font-size:22px;
+    color:#ffffff;
+  }
+
+  .item{
+    background:rgba(255,255,255,0.08);
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+  }
+
+  .item:hover{
+    background:#2563eb;
+    transform:scale(1.05);
+  }
+
+  @media(max-width:768px){
+    .container{
+      grid-template-columns:1fr;
+    }
+  }
+</style>
+
+</head>
+
+<body>
+
+<section class="skills-section">
+  <h2>🛠️ Skills</h2>
+
+  <div class="container">
+
+    <!-- Technical Skills -->
+    <div class="box">
+      <h3>Technical Skills</h3>
+      <div class="item">HTML5</div>
+      <div class="item">CSS3</div>
+      <div class="item">Tailwind CSS</div>
+      <div class="item">JavaScript</div>
+      <div class="item">Responsive Design</div>
+      <div class="item">Git & GitHub</div>
+    </div>
+
+    <!-- Soft Skills -->
+    <div class="box">
+      <h3>Soft Skills</h3>
+      <div class="item">Problem Solving</div>
+      <div class="item">Creativity</div>
+      <div class="item">Communication</div>
+      <div class="item">Time Management</div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
+
+    <section id="contact" class="py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
+            <div class="reveal-element">
+                <h3 class="text-neonBlue font-bold tracking-widest uppercase mb-4 text-sm">Let's Connect</h3>
+                <h2 class="text-4xl md:text-6xl font-black text-white mb-10 leading-tight">Ready to start <br>a project?</h2>
+                
+                <div class="space-y-8">
+                    <div class="flex items-center gap-6">
+                        <div class="w-14 h-14 glass rounded-2xl flex items-center justify-center text-2xl text-neonPurple">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-slate-500 text-sm">Email me at</p>
+                            <h4 class="text-xl font-bold text-white">7maha.saeed1999@gmail.com</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="w-14 h-14 glass rounded-2xl flex items-center justify-center text-2xl text-neonBlue">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="text-slate-500 text-sm">Location</p>
+                            <h4 class="text-xl font-bold text-white">Remote / Worldwide</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16">
+                    <p class="text-slate-500 mb-6">Follow my social updates</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 glass rounded-xl flex items-center justify-center hover:bg-neonBlue hover:text-darkBg transition-all"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-12 h-12 glass rounded-xl flex items-center justify-center hover:bg-neonPurple hover:text-darkBg transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-12 h-12 glass rounded-xl flex items-center justify-center hover:bg-neonPink hover:text-darkBg transition-all"><i class="fa-brands fa-dribbble"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal-element" style="transition-delay: 200ms;">
+                <form class="glass p-10 rounded-[40px] border-white/10 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-2">Full Name</label>
+                            <input type="text" placeholder="Maha Saeed" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-neonBlue transition-colors">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-2">Email Address</label>
+                            <input type="email" placeholder="maha@example.com" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-neonBlue transition-colors">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-2">Subject</label>
+                        <select class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-neonBlue transition-colors text-slate-400">
+                            <option>New Project Proposal</option>
+                            <option>Collaboration Opportunity</option>
+                            <option>Saying Hi!</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-2">Message</label>
+                        <textarea rows="5" placeholder="How can I help you?" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-neonBlue transition-colors"></textarea>
+                    </div>
+                    <button class="w-full py-5 rounded-2xl bg-gradient-to-r from-neonBlue to-neonPurple text-white font-black uppercase tracking-widest hover:opacity-90 transition-opacity shadow-[0_10px_30px_rgba(188,19,254,0.3)]">
+                        Send Inquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 glass">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-2xl font-black text-neon-gradient">MAHA.S</div>
+            <div class="text-slate-500 text-sm">
+                &copy; 2026 Maha Saeed. Built with passion & pixels.
+            </div>
+            <div class="flex gap-8 text-sm font-bold uppercase tracking-widest">
+                <a href="#" class="hover:text-neonBlue transition-colors">Privacy</a>
+                <a href="#" class="hover:text-neonBlue transition-colors">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal on scroll logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-element').forEach(el => observer.observe(el));
+
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        menuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Dynamic Active Nav
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const sections = document.querySelectorAll("section, header");
+            const navLinks = document.querySelectorAll("nav a");
+
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((a) => {
+                a.classList.remove("text-neonBlue");
+                if (a.getAttribute("href") === `#${current}`) {
+                    a.classList.add("text-neonBlue");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
